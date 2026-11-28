@@ -1,0 +1,23 @@
+{
+  "configuration": {
+    "model": "M3_RRF",
+    "rrf_k": 60,
+    "weight_m1": 1.0,
+    "weight_m2": 1.0,
+    "candidate_limit_m1": 100,
+    "candidate_limit_m2": 100,
+    "top_k": 10,
+    "fallback": "M0",
+    "eligible_catalog": "Train_ISBN",
+    "exclude_seen_isbns": true,
+    "exclude_seen_works": true,
+    "deduplicate_works": true,
+    "selection_dataset": "Validation",
+    "validation_users": 11409,
+    "validation_hits": 582,
+    "validation_recall_at_10": 0.051012,
+    "validation_ndcg_at_10": 0.030667
+  },
+  "sha256": "0639c029679aaa54b5c7e31ac60f88ce5852ccbc676a9729df59480b24299ac2",
+  "frozen_at_utc": "2026-11-21T17:37:25.101807+00:00"
+}
