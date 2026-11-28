@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# Interface BookWise AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application React 19 + TypeScript construite avec Vite. Elle consomme l'API FastAPI du dossier `backend/` (routes `/api/...`, proxy de développement configuré dans `vite.config.ts`).
 
-Currently, two official plugins are available:
+## Commandes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # serveur de développement
+npm test         # tests Vitest (aucune donnée requise)
+npm run lint     # oxlint
+npm run build    # vérification TypeScript puis build de production
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Organisation de `src/`
+
+| Dossier | Contenu |
+|---|---|
+| `pages/` | Pages routées (accueil, exploration, fiche livre, recommandations, bibliothèque, profil, à propos) |
+| `components/` | Composants réutilisables (mise en page, cartes de livres, éléments d'interface) |
+| `context/`, `hooks/` | État partagé (profil) et hooks |
+| `services/` | Client HTTP de l'API et stockage local du profil |
+| `types/`, `utils/` | Types TypeScript des contrats d'API et utilitaires |
+
+Le profil de lecture est anonyme et conservé dans le navigateur lorsque la variable `VITE_PROFILE_STORAGE=browser` est définie au build (mode utilisé par la démonstration en ligne).

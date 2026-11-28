@@ -6,12 +6,13 @@ scikit-learn>=1.5,<2.0
 matplotlib>=3.8,<4.0
 seaborn>=0.13,<1.0
 plotly>=5.20,<7.0
-streamlit>=1.40,<2.0
 jupyterlab>=4.2,<5.0
 ipykernel>=6.29,<8.0
 joblib>=1.4,<2.0
 pyarrow>=17.0,<24.0
 pytest>=8.0,<10.0
+psutil>=5.9,<8.0
+requests>=2.31,<3.0
 
 # Backend API
 fastapi>=0.115,<1.0

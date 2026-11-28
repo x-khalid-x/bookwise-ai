@@ -70,7 +70,12 @@ Thumbs.db
 # Local run state
 .run/
 
-# Données destinées à l'image cloud : jamais versionnées
+# DonnÃ©es destinÃ©es Ã  l'image cloud : jamais versionnÃ©es
 cloud-data/*
 !cloud-data/.gitkeep
 
+
+# Etat local des outils et des assistants
+.claude/
+.cursor/
+*.pid

@@ -1,4 +1,4 @@
-﻿"""M3 integration: what is real M3, what is a fallback, and whether the
+"""M3 integration: what is real M3, what is a fallback, and whether the
 explanations match the calculations. Artifacts are only read."""
 
 import pytest
