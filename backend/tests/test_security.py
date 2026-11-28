@@ -23,12 +23,12 @@ def isolated(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("payload", INJECTIONS)
-def test_search_and_filters_are_injection_safe(payload):
+def test_search_and_filters_are_injection_safe(payload, catalog_min_total):
     for params in ({"q": payload}, {"author": payload},
                    {"q": "potter", "author": payload}):
         response = client.get("/api/books", params=params)
         assert response.status_code == 200, (payload, response.text[:120])
-    assert client.get("/api/books").json()["total"] > 100000  # table intact
+    assert client.get("/api/books").json()["total"] >= catalog_min_total  # table intact
 
 
 @pytest.mark.parametrize("payload", INJECTIONS[:3])

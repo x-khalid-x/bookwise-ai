@@ -46,7 +46,7 @@ Détails : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/ML_PIPELINE.md
 
 ## Qualité et sécurité
 
-- Tests : 137 tests backend et 38 tests frontend réussis avec les données ; lint sans erreur ; `npm audit` et `pip-audit` sans vulnérabilité connue (28/11/2026).
+- Tests : 137 tests backend (107 autonomes + 30 d'intégration) et 38 tests frontend ; lint sans erreur ; `npm audit` et `pip-audit` sans vulnérabilité connue (28/11/2026).
 - Mode public : en-têtes de sécurité (CSP stricte), limitation de débit, limitation de concurrence avec file d'attente, documentation d'API fermée, protection contre la traversée de répertoires.
 - Validé sous les limites d'un hébergement gratuit émulées localement (512 Mo, 0,1 CPU) : voir [`docs/CLOUD_HOSTING.md`](docs/CLOUD_HOSTING.md).
 
@@ -68,11 +68,19 @@ Copy-Item .env.example .env
 # Frontend : ne nécessite aucune donnée
 cd frontend; npm test; npm run lint; npm run build
 
-# Backend
-.\.venv\Scripts\python.exe -m pytest backend/tests
+# Backend : suite autonome, sans aucune donnée privée (107 tests)
+.\.venv\Scripts\python.exe -m pytest backend/tests -m "not integration"
+
+# Backend : tests d'intégration (30 tests, données réelles requises)
+.\.venv\Scripts\python.exe -m pytest backend/tests -m integration
+
+# Backend : tout (les tests d'intégration sont ignorés, avec la raison affichée, si les données manquent)
+.\.venv\Scripts\python.exe -m pytest backend/tests -rs
 ```
 
-**Sans les données, 83 tests backend réussissent et 54 échouent** : ces derniers (catalogue, recherche, sécurité des requêtes, recommandations) ont besoin du catalogue et des artefacts M3. Ils réussissent tous (137/137) avec les données en place.
+- **Tests autonomes (107)** : si le catalogue réel est absent, ils utilisent un catalogue SQLite synthétique (400 livres fictifs, même schéma FTS5) créé dans un dossier temporaire par `backend/tests/conftest.py`. Le code de l'application n'est pas modifié.
+- **Tests d'intégration (30, marqueur `integration`)** : ils vérifient le comportement sur le vrai catalogue de 122 668 livres et sur les vrais artefacts M3 (recommandations, équivalence, explications). Prérequis : `backend/data/books.db` et les artefacts M3 (`models/m3_engine/`, ou le dossier indiqué par la variable `M3_ENGINE_DIR`). Si ces fichiers sont absents, ces tests sont **ignorés avec un message explicite** ; s'ils sont présents, ils s'exécutent et tout échec est un vrai échec.
+- Résultat sans données : 107 réussis, 30 ignorés. Résultat avec les données : 137 réussis, 0 échec (vérifié le 28/11/2026).
 
 ## Limites
 
@@ -85,6 +93,9 @@ cd frontend; npm test; npm run lint; npm run build
 ## Sources et attribution
 
 - Jeu de données Book-Crossing : C.-N. Ziegler, S. M. McNee, J. A. Konstan, G. Lausen, « Improving Recommendation Lists Through Topic Diversification », WWW 2005. Les conditions d'usage et de redistribution des données ne sont pas confirmées : voir [`docs/LICENSES_AND_DATA.md`](docs/LICENSES_AND_DATA.md).
+- Références méthodologiques :
+  - B. Sarwar, G. Karypis, J. Konstan, J. Riedl, « Item-based Collaborative Filtering Recommendation Algorithms », WWW 2001 (filtrage collaboratif item-item, M2).
+  - G. V. Cormack, C. L. A. Clarke, S. Büttcher, « Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods », SIGIR 2009 (fusion RRF, M3).
 - Couvertures : Open Library et Google Books, via leurs API ; aucune image n'est stockée ni redistribuée par ce dépôt. Les captures d'écran de `docs/screenshots/` peuvent montrer des couvertures chargées depuis ces services.
 
 ## Licence
