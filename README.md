@@ -80,5 +80,3 @@ Prérequis : Windows, Python 3.11 et Node 20+. **Le dépôt ne distribue ni le j
 - C.-N. Ziegler, S. M. McNee, J. A. Konstan, G. Lausen, « Improving Recommendation Lists Through Topic Diversification », WWW 2005.
 - B. Sarwar, G. Karypis, J. Konstan, J. Riedl, « Item-based Collaborative Filtering Recommendation Algorithms », WWW 2001 (M2).
 - G. V. Cormack, C. L. A. Clarke, S. Büttcher, « Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods », SIGIR 2009 (M3).
-
-Les droits de redistribution du jeu de données et des artefacts dérivés n'ont pas été confirmés : ils ne sont pas inclus dans ce dépôt ([`docs/LICENSES_AND_DATA.md`](docs/LICENSES_AND_DATA.md)). Les couvertures sont chargées depuis Open Library et Google Books ; certaines captures de `docs/screenshots/` en montrent, et leurs droits n'ont pas été vérifiés. Aucune licence n'est définie pour le code : tous droits réservés.
