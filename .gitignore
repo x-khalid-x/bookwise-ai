@@ -1,0 +1,76 @@
+
+# ============================================
+# BOOKWISE AI - GITIGNORE
+# ============================================
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and processed datasets
+data/raw/*
+data/processed/*
+
+# Keep dataset directories
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Trained models
+models/*
+!models/.gitkeep
+
+# Serialized ML artifacts
+*.pkl
+*.joblib
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Local snapshots
+.snapshots/
+.snapshots/**
+
+# Local run state
+.run/
+
+# Données destinées à l'image cloud : jamais versionnées
+cloud-data/*
+!cloud-data/.gitkeep
+
