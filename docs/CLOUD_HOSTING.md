@@ -7,7 +7,7 @@
 ## 1. Conclusion
 
 Aucune offre ne remplissait **toutes** les contraintes du projet à la fois (0 DH, sans carte, permanent, catalogue et M3 complets). Le meilleur
-compromis (aucune carte à ce jour, permanent, URL HTTPS stable, catalogue et
+compromis (aucune carte stipulée au 2026-11-26, permanent, URL HTTPS stable, catalogue et
 M3 complets) est **un service web gratuit Render** hébergeant une image unique
 (API + frontend + M3 compact), avec profils conservés dans le navigateur. Il
 restait quatre points à trancher (section 6), dont un
