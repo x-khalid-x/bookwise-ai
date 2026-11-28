@@ -1,6 +1,6 @@
 # Sécurité
 
-Audit proportionné à une application locale/universitaire (2026-11-26).
+Audit proportionné à une application universitaire (2026-11-26), complété le 2026-11-28 pour l'exposition publique.
 
 ## Mesures en place
 
@@ -16,19 +16,29 @@ Audit proportionné à une application locale/universitaire (2026-11-26).
 | Bases de référence | `books.db` ouverte en lecture seule ; artefacts M3 jamais écrits. |
 | Entrées | Pydantic : longueurs, bornes (`top_k`, `rating` 1–5, statuts énumérés, 10 préférences maximum). |
 
+## Mode public (2026-11-28)
+
+Ces protections (`backend/app/security.py`, `backend/app/concurrency.py`) sont pilotées par des variables d'environnement et **désactivées par défaut en local** : `BOOKWISE_ENV=production` (routes techniques, en-têtes), `RATE_LIMIT_PER_MIN` et `RATE_LIMIT_EXPENSIVE_PER_MIN`, `HEAVY_CONCURRENCY`, `HEAVY_QUEUE_MAX`, `HEAVY_TIMEOUT_S`, `MAX_BODY_BYTES`, `TRUST_PROXY`. Les valeurs ci-dessous sont celles de l'image de production.
+
+| Sujet | Mesure |
+|---|---|
+| Routes techniques | `/docs`, `/redoc` et `/openapi.json` renvoient 404 ; les routes d'accès aux utilisateurs du jeu de données sont fermées |
+| En-têtes | `X-Content-Type-Options` et `Referrer-Policy` en permanence ; en production, `X-Frame-Options: DENY`, `Permissions-Policy` et, sur les pages HTML, une `Content-Security-Policy` stricte |
+| Fichiers statiques | un fichier inexistant renvoie 404 (et non la page de l'application) ; traversée de chemin refusée |
+| Débit | limitation par minute et par adresse IP : 300 requêtes (120 pour les routes coûteuses : couvertures, similaires, recommandations par profil) ; réponse 429 au-delà |
+| Concurrence | 2 opérations lourdes simultanées, file d'attente de 8, délai de 90 s, réponse 503 à saturation |
+| Corps de requête | limité à 256 Ko par défaut (réponse 413) ; réponse 411 pour un corps en transfert fragmenté sans longueur |
+| Conteneur | utilisateur non-root ; aucune clé ni donnée utilisateur côté serveur (profils dans le navigateur) |
+
+Ces mesures sont couvertes par `backend/tests/test_public_mode.py` et `backend/tests/test_concurrency_gate.py`.
+
 ## Risques résiduels
 
-- **Rotation de la clé Google Books recommandée** : la clé a été collée en
-  clair dans une conversation. Créer une nouvelle clé, révoquer l'ancienne,
-  puis régénérer le fichier chiffré `%USERPROFILE%\.bookwise\gbooks.key`.
-- L'identifiant de profil sert de jeton : quiconque le connaît accède au
-  profil (acceptable pour un profil local sans donnée sensible ; à remplacer
-  par une authentification si l'application devenait publique).
-- Pas de limitation de débit applicative : à ajouter derrière un reverse proxy
-  avant toute exposition publique.
-- HTTPS non géré par l'application (à fournir par le déploiement).
-- Dépendances : `npm install` ne signale aucune vulnérabilité connue au
-  2026-11-26 ; aucun audit automatisé des paquets Python n'a été exécuté.
+- La clé Google Books ne doit jamais être versionnée ; une clé exposée en dehors du dépôt doit être révoquée et remplacée.
+- En mode serveur, l'identifiant de profil sert de jeton : quiconque le connaît accède au profil (acceptable pour un profil local sans donnée sensible ; à remplacer par une authentification si ce mode devenait public). Le mode cloud ne conserve aucun profil côté serveur.
+- HTTPS n'est pas géré par l'application : il est fourni par l'hébergeur.
+- Dépendances : `npm audit` (complet et production) ne signale aucune vulnérabilité et `pip-audit` n'en signale aucune sur les 24 paquets Python de l'image de déploiement (2026-11-28). Les audits ne sont pas rejoués automatiquement.
+- Les tests de sécurité ciblent l'application ; aucun test d'intrusion externe n'a été réalisé.
 
 ## Vérifications du 2026-11-26 (tests automatisés `backend/tests/test_security.py`)
 

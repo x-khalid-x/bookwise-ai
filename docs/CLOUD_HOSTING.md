@@ -1,30 +1,29 @@
 # Hébergement cloud gratuit de BookWise AI
 
-Étude du 2026-11-26, à partir des pages officielles des hébergeurs (lues
-pendant cette session ; ce qui n'y figure pas est noté « non stipulé »).
-**Rien n'a été déployé, rien n'a été envoyé** : aucun transfert de données tant
-que les droits sur Book-Crossing ne sont pas confirmés.
+Étude du 2026-11-26, à partir des pages officielles des hébergeurs (ce qui n'y figure pas est noté « non stipulé »).
+
+**Mise à jour du 2026-11-28.** Render, retenu par cette étude, a exigé un moyen de paiement à la création du service ; il n'a donc pas été utilisé. La démonstration est hébergée sur SnapDeploy (offre gratuite sans carte) : voir la section « Hébergement réel » en fin de document et `docs/DEPLOYMENT.md`. Les sections 2, 4, 5 et 7 (besoins, optimisations, adaptations, mesures sous contraintes de 512 Mo et 0,1 CPU) restent valables quelle que soit la plateforme ; les sections 1, 3, 6, 8 et « Vérification de Render Free » décrivent l'étude initiale.
 
 ## 1. Conclusion
 
-Aucune offre ne coche **toutes** vos contraintes à la fois. Le meilleur
+Aucune offre ne remplissait **toutes** les contraintes du projet à la fois (0 DH, sans carte, permanent, catalogue et M3 complets). Le meilleur
 compromis (aucune carte à ce jour, permanent, URL HTTPS stable, catalogue et
 M3 complets) est **un service web gratuit Render** hébergeant une image unique
 (API + frontend + M3 compact), avec profils conservés dans le navigateur. Il
-reste quatre points qui demandent votre décision (section 6), dont un
+restait quatre points à trancher (section 6), dont un
 **bloquant légal**.
 
 | Contrainte | Render gratuit | Commentaire |
 |---|---|---|
-| 0 DH, sans abonnement | ✅ | formule « Free » permanente (aucune expiration stipulée) |
-| Sans carte bancaire | ⚠️ non stipulé | la doc ne demande pas de carte ; à confirmer à l'inscription. Sans moyen de paiement, Render **suspend** les services si les quotas sont dépassés, il ne facture pas |
-| Pas de facturation automatique | ✅ | idem |
-| URL HTTPS stable | ✅ | `*.onrender.com` |
-| Indépendant de votre ordinateur | ✅ | |
-| 24 h/24 | ❌ | mise en veille après 15 min sans trafic, réveil ≈ 1 min |
-| Catalogue complet, M3 inchangé | ✅ | mesuré, résultats identiques (section 4) |
-| Aucune fonctionnalité retirée | ✅ | profils dans le navigateur (section 5) |
-| Droits des données | ⛔ | **non confirmés** |
+| 0 DH, sans abonnement | Oui | formule « Free » permanente (aucune expiration stipulée) |
+| Sans carte bancaire | Non stipulé (contredit à l'inscription le 2026-11-28) | la doc ne demande pas de carte ; à confirmer à l'inscription. Sans moyen de paiement, Render **suspend** les services si les quotas sont dépassés, il ne facture pas |
+| Pas de facturation automatique | Oui | idem |
+| URL HTTPS stable | Oui | `*.onrender.com` |
+| Indépendant de la machine de développement | Oui | |
+| 24 h/24 | Non | mise en veille après 15 min sans trafic, réveil ≈ 1 min |
+| Catalogue complet, M3 inchangé | Oui | mesuré, résultats identiques (section 4) |
+| Aucune fonctionnalité retirée | Oui | profils dans le navigateur (section 5) |
+| Droits des données | Bloquant | **non confirmés** |
 
 ## 2. Besoins réels de BookWise AI (mesurés)
 
@@ -47,19 +46,19 @@ Légende : **P** gratuit permanent, **C** crédits temporaires, **E** essai.
 
 | Offre | Type | Carte | Ressources | Veille / persistance | Verdict BookWise |
 |---|---|---|---|---|---|
-| **Render – Web service Free** | P | non stipulé | 512 Mo, 0,1 CPU ; Docker accepté ; 750 h/mois ; 500 min de build/mois | veille à 15 min, réveil ≈ 1 min ; disque éphémère ; « ne pas utiliser pour la production » | ✅ **Retenu** (RAM limite, CPU lent) |
-| Koyeb – Free | P | **oui** (« pour prévenir la fraude ») | 512 Mo, 0,1 vCPU, 2 Go SSD | veille à 1 h ; pas de volume | ❌ carte exigée |
-| Railway – Free | P (+ essai 5 $ 30 j sans carte) | non | 0,5 Go par service, 1 volume de 0,5 Go ; **1 $ d'usage par mois** | veille 5–10 min ; volume conservé | ⚠️ mémoire à la limite, budget d'1 $/mois insuffisant pour un service permanent |
-| Hugging Face Spaces | P (statique seulement) | non stipulé | 16 Go, 2 vCPU | veille ; disque éphémère | ❌ les Spaces **Docker et Gradio exigent un abonnement payant** (PRO) selon la doc ; seuls les Spaces statiques sont gratuits (frontend seul) |
-| Oracle Cloud Always Free | P | **oui** (carte de crédit/débit, prépayée et virtuelle refusées) | 2 OCPU Arm, 12 Go, 200 Go | récupération des instances inactives | ❌ carte exigée (techniquement le plus puissant) |
-| Google Cloud (e2-micro, Cloud Run) | P + essai 300 $ 91 j | **oui** (compte de facturation requis) | 1 Go (e2-micro) | – | ❌ carte exigée |
-| AWS Free plan | C (jusqu'à 200 $, 6 mois) | la plupart des nouveaux comptes : non | selon service | compte fermé à l'expiration | ❌ temporaire |
-| **Azure for Students** | C (100 $, 12 mois, renouvelable chaque année d'études) | non | selon service | abonnement désactivé à l'expiration ; services « toujours gratuits » (App Service 1 h/jour, etc.) insuffisants | ⚠️ temporaire : **sur autorisation uniquement** ; éligibilité via e-mail de l'établissement (pays non précisés sur les pages lues) |
+| **Render – Web service Free** | P | non stipulé | 512 Mo, 0,1 CPU ; Docker accepté ; 750 h/mois ; 500 min de build/mois | veille à 15 min, réveil ≈ 1 min ; disque éphémère ; « ne pas utiliser pour la production » | Oui **Retenu** (RAM limite, CPU lent) |
+| Koyeb – Free | P | **oui** (« pour prévenir la fraude ») | 512 Mo, 0,1 vCPU, 2 Go SSD | veille à 1 h ; pas de volume | Non carte exigée |
+| Railway – Free | P (+ essai 5 $ 30 j sans carte) | non | 0,5 Go par service, 1 volume de 0,5 Go ; **1 $ d'usage par mois** | veille 5–10 min ; volume conservé | Limité mémoire à la limite, budget d'1 $/mois insuffisant pour un service permanent |
+| Hugging Face Spaces | P (statique seulement) | non stipulé | 16 Go, 2 vCPU | veille ; disque éphémère | Non les Spaces **Docker et Gradio exigent un abonnement payant** (PRO) selon la doc ; seuls les Spaces statiques sont gratuits (frontend seul) |
+| Oracle Cloud Always Free | P | **oui** (carte de crédit/débit, prépayée et virtuelle refusées) | 2 OCPU Arm, 12 Go, 200 Go | récupération des instances inactives | Non carte exigée (techniquement le plus puissant) |
+| Google Cloud (e2-micro, Cloud Run) | P + essai 300 $ 91 j | **oui** (compte de facturation requis) | 1 Go (e2-micro) | – | Non carte exigée |
+| AWS Free plan | C (jusqu'à 200 $, 6 mois) | la plupart des nouveaux comptes : non | selon service | compte fermé à l'expiration | Non temporaire |
+| **Azure for Students** | C (100 $, 12 mois, renouvelable chaque année d'études) | non | selon service | abonnement désactivé à l'expiration ; services « toujours gratuits » (App Service 1 h/jour, etc.) insuffisants | Limité temporaire : **sur autorisation uniquement** ; éligibilité via e-mail de l'établissement (pays non précisés sur les pages lues) |
 | GitHub Student Developer Pack | partenaires | non | – | – | ➖ ne fournit pas d'hébergement par lui-même sur les pages lues (offres des partenaires non stipulées) ; Codespaces 180 h-cœur/mois ne sert pas à publier |
-| Vercel Hobby | P (usage non commercial) | non vérifié | fonctions 2 Go de mémoire, 300 s, bundle Python 500 Mo (selon la doc) | pas de veille mais démarrages à froid | ⚠️ **piste à étudier** (voir 6.4), non testée |
-| Cloudflare Workers / Pages | P | – | Workers : 128 Mo, 10 ms de CPU ; Containers : payant | – | ❌ pour le backend ; ✅ Pages pour un frontend statique |
+| Vercel Hobby | P (usage non commercial) | non vérifié | fonctions 2 Go de mémoire, 300 s, bundle Python 500 Mo (selon la doc) | pas de veille mais démarrages à froid | Limité **piste à étudier** (voir 6.4), non testée |
+| Cloudflare Workers / Pages | P | – | Workers : 128 Mo, 10 ms de CPU ; Containers : payant | – | Non pour le backend ; Oui Pages pour un frontend statique |
 | Cloudflare D1 / R2, Turso | P | D1, R2 : non stipulé ; **Turso : non** | D1 5 Go ; R2 10 Go ; Turso 5 Go | – | ➖ stockage externe facultatif (inutile avec des profils dans le navigateur) |
-| Fly.io | E (1 $, 7 j) + plan Free avec carte | **oui** | – | – | ❌ carte exigée |
+| Fly.io | E (1 $, 7 j) + plan Free avec carte | **oui** | – | – | Non carte exigée |
 
 Ce que je n'ai pas pu vérifier : l'éligibilité de l'ENSA Fès à Azure for
 Students et au Student Pack (aucune liste de pays sur les pages lues) ;
@@ -121,15 +120,15 @@ Conséquence à connaître : en mode navigateur, **M3 n'est pas appelé par
 l'interface** (aucun lecteur réel n'a d'historique Book-Crossing). M3 est
 déployé et interrogeable via `/api/recommendations/{user_id}` (documentation
 `/docs`) ; les suggestions de l'interface reposent sur la matrice M1, comme déjà
-documenté. Si vous voulez montrer M3 aux visiteurs, il faudra décider d'une
+documenté. Pour montrer M3 aux visiteurs, il faudrait décider d'une
 page « Démonstration » publique (contraire à la directive d'interface produit).
 
 ## 6. Décisions et blocages
 
-1. **⛔ Droits Book-Crossing (bloquant)** : la source officielle n'a pas pu être
+1. **Bloquant Droits Book-Crossing (bloquant)** : la source officielle n'a pas pu être
    consultée (connexion refusée). Tant que la licence n'est pas lue et
    n'autorise pas la redistribution, `books.db` et les artefacts M3, dérivés
-   du jeu de données, ne doivent quitter votre machine ni vers GitHub ni vers un
+   du jeu de données, ne devaient quitter la machine de développement ni vers GitHub ni vers un
    hébergeur. Rien n'a été transféré. Si la licence l'interdit, l'alternative
    est un catalogue reconstruit à partir de sources ouvertes (Open Library),
    ce qui change le contenu.
@@ -139,16 +138,16 @@ page « Démonstration » publique (contraire à la directive d'interface produi
    exigerait une formule payante (≈ 7 $/mois) ou un trafic régulier. Un
    pingueur externe gratuit pourrait garder le service éveillé (750 h/mois
    couvrent un service permanent) ; les conditions de Render n'ont pas été
-   vérifiées sur ce point : **à n'activer qu'avec votre accord**.
+   vérifiées sur ce point : **à n'activer qu'après une décision explicite**.
 3. **Carte bancaire** : Render ne la mentionne pas ; à confirmer au moment de
-   l'inscription (vous seul pouvez le faire). Koyeb, Oracle, Google et Fly.io
+   l'inscription (action réservée au titulaire du compte). Koyeb, Oracle, Google et Fly.io
    l'exigent.
 4. **Autre piste, non testée : Vercel Hobby** (pas de veille, 2 Go de mémoire,
    moteur compact de 55 Mo compatible avec la limite de 500 Mo) ; à étudier si
-   la veille de Render vous gêne : conditions d'usage non commercial, démarrages
+   la veille de Render est gênante : conditions d'usage non commercial, démarrages
    à froid, absence de carte à vérifier.
 5. **Azure for Students** (100 $ pendant 12 mois) offrirait plus de puissance
-   mais c'est un crédit **temporaire** : je ne le choisis pas sans votre accord.
+   mais c'est un crédit **temporaire** : non retenu sans décision explicite.
 6. Avertissement de Render : les instances gratuites ne sont pas destinées à la
    production ; adapté à une démonstration de portfolio, sans garantie de
    disponibilité.
@@ -186,7 +185,7 @@ sévère que le CPU partagé d'un hébergeur). Machine : i5-8265U, 15,8 Go.
 moteur n'est pas démarré, et je n'ai pas lancé d'application tierce) ;
 aucune mesure réseau réelle d'un hébergeur.
 
-## 8. Procédure prête (à exécuter après votre accord et la levée du point 1)
+## 8. Procédure initialement prévue pour Render
 
 ```powershell
 .\scripts\package_cloud_data.ps1   # local : cloud-data\bookwise-data.tar.gz + sha256
@@ -195,7 +194,7 @@ docker run --rm -p 10000:10000 --memory 512m --cpus 0.1 bookwise-ai
 ```
 
 Déploiement Render : dépôt GitHub (privé tant que les droits ne sont pas
-confirmés), `render.yaml` fourni (plan `free`, `autoDeploy: false`), argument de
+confirmés), fichier de configuration Render (plan `free`, déploiement automatique désactivé ; non conservé dans ce dépôt), argument de
 build `DATA_URL` + `DATA_SHA256` vers l'archive de données hébergée de façon
 privée. Aucun secret n'est requis (la clé Google Books est facultative ;
 sans clé, seules les couvertures Google sont limitées).
@@ -285,3 +284,15 @@ délai 90 s, `MALLOC_ARENA_MAX=2`) est la plus stable observée. Le garde
 - Fichiers statiques inexistants et chemins trop longs : 404 (500 auparavant pour une URL de 70 Ko).
 - Persistance vérifiée dans Chrome : favoris, note 4/5, statut « en cours » et préférences conservés après redémarrage du conteneur.
 - Catalogue : 122 668 livres servis. Originaux (`models/m3_engine`, `backend/data`) non modifiés.
+
+## Hébergement réel : SnapDeploy (2026-11-28)
+
+| Élément | Valeur |
+|---|---|
+| Hébergeur | SnapDeploy, offre gratuite (aucun moyen de paiement) |
+| Ressources | 512 Mo, 0,25 vCPU |
+| Mise en veille | après environ 15 minutes sans visite ; réveil annoncé : environ 1 minute (non mesuré) |
+| Limites | 100 heures de conteneur par mois, 100 requêtes par minute et par adresse IP, 5 déploiements par 12 heures |
+| Contrainte découverte au déploiement | un `Dockerfile` de plus de 2 étapes est refusé par l'offre gratuite |
+
+La configuration de production et ses différences avec le `Dockerfile` de ce dépôt sont décrites dans `docs/DEPLOYMENT.md`.

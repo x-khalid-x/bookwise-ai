@@ -5,17 +5,19 @@ Core i5-8265U 1,6 GHz, 8 cœurs logiques, 15,8 Go de RAM, Chrome piloté par
 extension). Commande de référence : `.\scripts\test.ps1` (2 exécutions
 consécutives réussies lors de la validation finale).
 
+Mise à jour du 2026-11-28 : ajout des tests du mode public et de la limitation de concurrence, et séparation entre tests autonomes et tests d'intégration (voir la section « Suite autonome et tests d'intégration »).
+
 ## Résultats
 
 | Suite | Résultat |
 |---|---|
-| Backend (pytest) | **121 réussis**, 0 échoué |
+| Backend (pytest) | **137 réussis**, 0 échoué (107 autonomes + 30 d'intégration) |
 | Frontend (Vitest + Testing Library) | **38 réussis**, 0 échoué (7 fichiers) |
 | Lint frontend (oxlint) | 0 avertissement, 0 erreur |
 | TypeScript + build de production | réussi ; JS 294 Ko (91 Ko gzip), CSS 19 Ko |
 | `pip check` | « No broken requirements found » |
 
-### Contenu des tests backend (121)
+### Contenu des tests backend (137)
 
 | Fichier | Tests | Sujet |
 |---|---|---|
@@ -25,14 +27,29 @@ consécutives réussies lors de la validation finale).
 | `test_security.py` | 25 | Injections, isolation, limites d'entrée, XSS, SSRF, fuites d'erreur |
 | `test_robustness.py` | 5 | Santé, CORS, erreurs 500 neutres, OpenAPI |
 | `test_cloud_mode.py` | 14 | Mode cloud : routes sans état, profils serveur désactivés, service du frontend sans masquer l'API ni traversée de chemin |
+| `test_public_mode.py` | 12 | Mode public : routes techniques fermées, en-têtes, limitation de débit, corps volumineux, fichiers sensibles |
+| `test_concurrency_gate.py` | 4 | Limitation de concurrence : file d'attente, saturation, libération des ressources |
 
-### Tests frontend (31)
+### Tests frontend (38)
 
 `BookCard` (repli des couvertures, ISBN `x`), favoris, notes, statut,
 explications, client HTTP (messages lisibles, erreurs réseau, filtres),
 fournisseur de profil, pages produit (aucun vocabulaire technique, onglets,
 états vides), états d'erreur (livre introuvable ≠ service indisponible,
 bibliothèque non déclarée vide en cas d'échec).
+
+## Suite autonome et tests d'intégration
+
+Les tests backend sont répartis en deux ensembles (`backend/tests/conftest.py`) :
+
+| Ensemble | Contenu | Prérequis |
+|---|---|---|
+| Autonomes (107) | Tous les tests qui ne dépendent pas du contenu réel du catalogue ni de M3. Sans catalogue réel, ils utilisent un catalogue SQLite synthétique de 400 livres fictifs (même schéma FTS5) | aucun |
+| Intégration (30, marqueur `integration`) | Comportement sur le catalogue de 122 668 livres et sur les artefacts M3 réels | `backend/data/books.db` et `models/m3_engine/` (ou `M3_ENGINE_DIR`) |
+
+Commandes : `pytest backend/tests -m "not integration"`, `pytest backend/tests -m integration` ou `pytest backend/tests -rs`. Les tests d'intégration sont ignorés avec la raison affichée si les données manquent ; lorsqu'elles sont présentes, ils s'exécutent et tout échec est un échec réel.
+
+Résultats vérifiés le 2026-11-28 : sans données, 107 réussis et 30 ignorés ; avec les données, 137 réussis et 0 échoué.
 
 ## Audit dans Chrome (parcours réellement exécutés)
 
@@ -132,4 +149,4 @@ API. Ces valeurs excluent tout réseau externe (couvertures en lien direct).
   test de longue durée.
 - Couvertures externes non sollicitées en masse (aucun appel Open Library ou
   Google dans les mesures).
-- Licences des données non vérifiées (voir `docs/RELEASE_CHECKLIST.md`).
+- Licences des données non vérifiées (voir `docs/LICENSES_AND_DATA.md`).

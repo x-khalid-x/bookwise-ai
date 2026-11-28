@@ -1,12 +1,14 @@
 # Inventaire des fichiers de déploiement et des droits
 
-Date : 2026-11-26. **Aucune donnée ni aucun artefact n'a été transféré.**
+Relevé du 2026-11-26, mis à jour le 2026-11-28.
 
-## 1. Inventaire exact de ce que contient l'image Render
+**Mise à jour du 2026-11-28.** Le catalogue, le moteur M3 compact et la graine du cache de couvertures sont hébergés dans un dépôt privé de déploiement et servent la démonstration en ligne. Ils ne sont pas publiés dans ce dépôt, et leur redistribution publique reste non établie.
+
+## 1. Inventaire des ressources de l'image de déploiement
 
 | Catégorie | Fichiers | Taille | Origine | Droits |
 |---|---|---|---|---|
-| Code source | `backend/app/`, `frontend/` (compilé dans `/app/static`), `Dockerfile`, `render.yaml`, `requirements-deploy.txt` | quelques Mo | écrit par vous | à vous ; choisir une licence pour le dépôt (aucune n'est déclarée à ce jour) |
+| Code source | `backend/app/`, `frontend/` (compilé dans `/app/static`), `Dockerfile`, `requirements-deploy.txt` | quelques Mo | écrit par l'auteur | à l'auteur ; aucune licence n'est déclarée à ce jour |
 | Catalogue | `cloud-data/books.db` (122 668 livres : ISBN, titre, auteur, éditeur, URL de couverture) | 37 Mo | Book-Crossing (métadonnées issues d'Amazon d'après les sources secondaires) | **non confirmés** |
 | Artefacts M3 compacts | `cloud-data/m3_engine_compact/` (matrices TF-IDF, profils M1 de 11 409 lecteurs, vecteurs M2 item-utilisateur, classement populaire, vocabulaire ISBN) | 55 Mo | **dérivés des notes et métadonnées Book-Crossing** | **non confirmés** (données dérivées de notes d'utilisateurs, identifiants anonymisés) |
 | Cache de couvertures | `cloud-data/covers_seed.db` (URL de couvertures validées) | 9,6 Mo | Open Library, Google Books (liens, pas d'images) | liens directs, voir ci-dessous |
@@ -33,15 +35,15 @@ Sources : `openlibrary.org/dev/docs/api/covers`, `/developers/api`, `/developers
 ### Google Books
 Source : `developers.google.com/books/terms` (modifiée en 2012). Hotlinking, cache et attribution : non précisés. Interdit de faire payer l'utilisation de l'application. Retrait du contenu à la demande d'un ayant droit.
 
-## 3. Décision requise de votre part
+## 3. Décisions ouvertes
 
-Avant tout envoi des fichiers `cloud-data/` vers GitHub ou Render :
-1. Envoyer la demande ci-dessous aux responsables du jeu de données, **ou**
-2. Décider vous-même d'assumer le risque (usage éducatif et portfolio, citation du jeu de données, dépôt GitHub privé, retrait immédiat sur demande).
+Avant toute publication publique des fichiers de `cloud-data/` :
+1. envoyer la demande ci-dessous aux responsables du jeu de données, **ou**
+2. assumer le risque (usage éducatif et portfolio, citation du jeu de données, dépôt privé, retrait immédiat sur demande).
 
-Sans l'un des deux, le déploiement reste bloqué.
+Tant que l'un des deux n'est pas acté, ces fichiers ne doivent pas être publiés.
 
-## 4. Brouillon de demande d'autorisation (à adapter et envoyer par vous)
+## 4. Brouillon de demande d'autorisation (à adapter et à envoyer par l'auteur)
 
 Objet : Demande d'autorisation – usage du jeu de données Book-Crossing dans une démonstration en ligne
 
@@ -63,7 +65,7 @@ Objet : Demande d'autorisation – usage du jeu de données Book-Crossing dans u
 - Miroir TU Berlin (mldata) : licence indiquée **ODbL** (étiquette du dépôt, non confirmée par l'auteur) ; lien « inform us » vers la page `/about/impressum/` de ce site, utilisable pour signaler un litige. Ce site est un tiers : il ne peut pas accorder de droits sur le jeu d'origine.
 - Citation exigée : Ziegler, McNee, Konstan, Lausen, « Improving Recommendation Lists Through Topic Diversification », WWW 2005, Chiba (Japon). L'auteur demande aussi, par courtoisie, d'être informé des usages (non obligatoire).
 
-À faire par vous : rouvrir la page de Fribourg depuis votre navigateur (ou sa version archivée), relever l'adresse imprimée sur la page, et la copier dans la demande ci-dessous ; à défaut, chercher la page professionnelle actuelle de l'auteur ou de son équipe (publications récentes, annuaire de son institution). Ne pas utiliser d'adresse non publiée.
+À faire par l'auteur : rouvrir la page de Fribourg depuis un navigateur (ou sa version archivée), relever l'adresse imprimée sur la page, et la copier dans la demande ci-dessous ; à défaut, chercher la page professionnelle actuelle de l'auteur ou de son équipe (publications récentes, annuaire de son institution). Ne pas utiliser d'adresse non publiée.
 
 ### 4.2 Demande finale en anglais (à envoyer par vous ; non envoyée)
 
@@ -92,5 +94,5 @@ Les artefacts M3 contiennent des matrices dérivées des notes (identifiants d'u
 
 ## 5. Ce qui est déjà conforme
 - Aucune image de couverture n'est redistribuée.
-- Le dépôt peut rester privé.
-- Mention des sources : « Couvertures : Open Library et Google Books » dans le pied de page ; **ajouter la citation de Book-Crossing** reste à décider (cela modifierait l'interface : non fait sans votre accord).
+- Le dépôt de déploiement, qui contient ces données, reste privé.
+- Mention des sources : « Couvertures : Open Library et Google Books » dans le pied de page ; **ajouter la citation de Book-Crossing** reste à décider (cela modifierait l'interface : non réalisé).

@@ -35,6 +35,26 @@ flowchart LR
 
 Aucune de ces bases n'est versionnée (`*.db` dans `.gitignore`).
 
+#### Schéma du catalogue `books.db`
+
+```sql
+CREATE TABLE books (
+    isbn TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    publisher TEXT NOT NULL,
+    cover_url TEXT NOT NULL,
+    cover_large_url TEXT NOT NULL
+);
+CREATE VIRTUAL TABLE books_fts USING fts5(
+    title, author,
+    content='books', content_rowid='rowid',
+    tokenize='unicode61 remove_diacritics 2'
+);
+```
+
+La base contient 122 668 livres. Le dépôt ne fournit pas de script qui la reconstruit ; `backend/tests/conftest.py` crée un catalogue synthétique de même schéma pour les tests autonomes.
+
 ### Recommandations : trois niveaux
 
 1. Profil lié à un utilisateur connu de M3 (utilisé pour la démonstration

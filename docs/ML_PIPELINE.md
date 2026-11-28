@@ -1,7 +1,7 @@
 # Pipeline Machine Learning
 
 Ce document regroupe les informations scientifiques retirées de l'interface
-publique. Sources : notebooks `01` à `04`, `results/`, `models/m3_engine/`.
+publique. Sources : notebooks `01` à `05` (voir `notebooks/README.md`), `results/` (fichiers agrégés publiés : `final_models_comparison.csv`, `m3_frozen_config.json`) et `models/m3_engine/` (non publié).
 
 ## Données
 
@@ -24,7 +24,9 @@ Configuration gelée : `results/m3_frozen_config.json` (SHA-256
 
 ## Résultats vérifiés (`results/final_models_comparison.csv`)
 
-11 409 utilisateurs, K = 10.
+11 409 utilisateurs, K = 10. Chaque utilisateur a une cible : `hits / utilisateurs` est égal au Recall@10. NDCG@10 pondère la position de la cible dans les 10 premières recommandations.
+
+Les quatre premières lignes sont des résultats de **validation** ; la dernière est le résultat de **test** de la configuration M3 gelée (`results/m3_frozen_config.json`), choisie sur la validation avant d'être évaluée une seule fois sur le test.
 
 | Modèle | Jeu | Hits | Recall@10 | NDCG@10 |
 |---|---|---|---|---|
@@ -35,7 +37,7 @@ Configuration gelée : `results/m3_frozen_config.json` (SHA-256
 | M3 gelé | Test | 595 | 0,0522 | 0,0309 |
 
 Latence M1 mesurée : moyenne 68,9 ms, p95 137,2 ms
-(`m1_validation_balanced_summary.json`).
+(`m1_validation_balanced_summary.json`, fichier non publié).
 
 **Non disponibles** : Precision@K, MAP@K, coverage, diversité, nouveauté. Les
 fichiers de résultats contiennent hit et NDCG par utilisateur, pas les listes
